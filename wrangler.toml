@@ -1,0 +1,20 @@
+name = "pdfgem"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+SITE_URL = "https://pdfgem.example.com"   # change to your real domain (no trailing slash)
+
+# npx wrangler kv namespace create CACHE   -> paste the id below
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_ID"
+
+# npx wrangler r2 bucket create pdfgem-files
+[[r2_buckets]]
+binding = "PDFS"
+bucket_name = "pdfgem-files"
+
+# Crawler that keeps adding new books to the sitemap
+[triggers]
+crons = ["*/30 * * * *"]
